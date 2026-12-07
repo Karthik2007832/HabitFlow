@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --hf-success: #016D38;
+  --hf-warning: #9A6700;
+
+  --hf-primary: #006030;
+  --hf-on-primary: #FFFFFF;
+  --hf-primary-container: #1B7A43;
+  --hf-on-primary-container: #ABFFBF;
+
+  --hf-secondary: #45664C;
+  --hf-on-secondary: #FFFFFF;
+  --hf-secondary-container: #C7ECCB;
+  --hf-on-secondary-container: #173721;
+
+  --hf-tertiary: #8C3443;
+  --hf-on-tertiary: #FFFFFF;
+  --hf-tertiary-container: #FFD9DC;
+  --hf-on-tertiary-container: #5F1223;
+
+  --hf-error: #BA1A1A;
+  --hf-on-error: #FFFFFF;
+  --hf-error-container: #FFDAD6;
+  --hf-on-error-container: #93000A;
+
+  --hf-background: #F6FBF3;
+  --hf-on-background: #181D18;
+  --hf-surface: #F6FBF3;
+  --hf-surface-dim: #D7DBD4;
+  --hf-surface-bright: #FFFFFF;
+  --hf-surface-container-lowest: #FFFFFF;
+  --hf-surface-container-low: #F0F5ED;
+  --hf-surface-container: #EBEFE7;
+  --hf-surface-container-high: #E5EAE2;
+  --hf-surface-container-highest: #DFE4DC;
+  --hf-on-surface: #181D18;
+  --hf-surface-variant: #DAE6D9;
+  --hf-on-surface-variant: #3F4940;
+  --hf-outline: #6F7A6F;
+  --hf-outline-variant: #BECABD;
+
+  --hf-inverse-surface: #2D322D;
+  --hf-inverse-on-surface: #EEF2EA;
+  --hf-inverse-primary: #80D998;
+
+  --hf-shadow-card: 0 1px 3px rgba(24, 29, 24, 0.04), 0 4px 14px rgba(24, 29, 24, 0.03);
+}
+
+.dark {
+  --hf-success: #80D998;
+  --hf-warning: #F5B841;
+
+  --hf-primary: #80D998;
+  --hf-on-primary: #00391A;
+  --hf-primary-container: #1B7A43;
+  --hf-on-primary-container: #ABFFBF;
+
+  --hf-secondary: #ABCFB0;
+  --hf-on-secondary: #173721;
+  --hf-secondary-container: #2E4E36;
+  --hf-on-secondary-container: #C7ECCB;
+
+  --hf-tertiary: #FFB2BA;
+  --hf-on-tertiary: #5F1223;
+  --hf-tertiary-container: #7D2938;
+  --hf-on-tertiary-container: #FFD9DC;
+
+  --hf-error: #FFB4AB;
+  --hf-on-error: #690005;
+  --hf-error-container: #93000A;
+  --hf-on-error-container: #FFDAD6;
+
+  --hf-background: #101510;
+  --hf-on-background: #DFE4DC;
+  --hf-surface: #101510;
+  --hf-surface-dim: #101510;
+  --hf-surface-bright: #353A35;
+  --hf-surface-container-lowest: #0B0F0B;
+  --hf-surface-container-low: #181D18;
+  --hf-surface-container: #1C211C;
+  --hf-surface-container-high: #262B26;
+  --hf-surface-container-highest: #313631;
+  --hf-on-surface: #DFE4DC;
+  --hf-surface-variant: #3F4940;
+  --hf-on-surface-variant: #BECABD;
+  --hf-outline: #899488;
+  --hf-outline-variant: #3F4940;
+
+  --hf-inverse-surface: #DFE4DC;
+  --hf-inverse-on-surface: #2D322D;
+  --hf-inverse-primary: #016D38;
+
+  --hf-shadow-card: 0 1px 4px rgba(0, 0, 0, 0.24);
+}
+
+@layer base {
+  html {
+    font-family: 'Commissioner', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--hf-background);
+    color: var(--hf-on-background);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--hf-background);
+    color: var(--hf-on-background);
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Red Hat Display', sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'Reddit Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes hf-surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-surface-enter {
+  animation: hf-surface-enter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.transition-state {
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}
+
+.transition-progress {
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-surface-enter {
+    animation: none;
+  }
+  .transition-state,
+  .transition-progress,
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal day/filter scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
