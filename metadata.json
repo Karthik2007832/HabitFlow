@@ -1,0 +1,6 @@
+{
+  "name": "HabitFlow",
+  "description": "A crisp, minimal green-and-white Material 3 habit tracker built for college students tracking daily habits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
